@@ -49,6 +49,7 @@ export type Proyek = {
   metrik: Metrik[];
   gambar: Gambar[];
   demo: Demo[];
+  tautanDashboard?: string;
   catatan?: string;
 };
 
@@ -257,6 +258,77 @@ export const proyek: Proyek[] = [
     ],
     catatan:
       "Semua data di demo fiktif: 90 permohonan, nama perusahaan, dan personil dibuat oleh skrip, lalu diolah dengan kode Apps Script asli sehingga ketujuh halaman, termasuk Rotasi Tugas, bekerja sama dengan versi produksi. Demo langsung terbuka tanpa kode akses. Geocoding alamat dimatikan karena alamat dummy fiktif, sehingga peta memakai titik kabupaten/kota; dua permohonan luar negeri sengaja muncul sebagai \"tanpa koordinat\".",
+  },
+  {
+    slug: "dashboard-pnbp-pelayanan",
+    judul: "Dashboard PNBP & Pelayanan Pelanggan",
+    kategori: "Data Analytics · Looker Studio · Studi Kasus",
+    ringkas:
+      "Dashboard interaktif untuk memantau Penerimaan Negara Bukan Pajak (PNBP), piutang, dan ketepatan waktu pelayanan dari 600 permohonan sintetis.",
+    periode: "Januari – Oktober 2026",
+    peran: "Data Analyst & Dashboard Developer",
+    warna: "cyan",
+    stack: ["Looker Studio", "Google Sheets", "CSV", "Data Visualization"],
+    sorotan: ["600 permohonan sintetis", "6 jenis layanan", "3 halaman interaktif"],
+    konteks:
+      "Studi kasus ini mensimulasikan evaluasi pendapatan dan pelayanan teknis. Setiap permohonan menghubungkan jenis layanan, wilayah, tahap, tagihan, pembayaran, dan durasi pelayanan dalam satu baris.",
+    masalah: [
+      "Tim perlu menelusuri selisih antara tagihan dan uang yang sudah diterima menurut layanan dan provinsi.",
+      "Jumlah permohonan saja belum menunjukkan jenis layanan mana yang paling sering melewati target waktu.",
+    ],
+    pendekatan: [
+      {
+        judul: "Menyiapkan data simulasi",
+        isi: "Menyusun 600 permohonan dari enam jenis layanan di Google Sheets, lalu membekukan data sebagai snapshot CSV per 31 Oktober 2026.",
+      },
+      {
+        judul: "Mendefinisikan metrik",
+        isi: "Menghitung piutang dari selisih tagihan dan realisasi. Kepatuhan SLA dihitung dari 398 permohonan tepat waktu di antara 478 permohonan selesai.",
+      },
+      {
+        judul: "Membangun laporan interaktif",
+        isi: "Membuat halaman Ringkasan, PNBP, serta Layanan & SLA. Pengunjung dapat menyaring tanggal, layanan, provinsi, dan tahap, atau mengeklik batang grafik untuk menelusuri kelompok tertentu.",
+      },
+      {
+        judul: "Menguji filter dan menafsirkan hasil",
+        isi: "Memilih Pengujian menyaring laporan ke 267 permohonan dan Rp465,1 juta realisasi. Pemeriksaan Halal mencatat piutang tertinggi per jenis layanan, Rp43,45 juta.",
+      },
+    ],
+    metrik: [
+      { nilai: "600", label: "Permohonan dalam data simulasi" },
+      { nilai: "Rp1,809 miliar", label: "PNBP ditagihkan" },
+      { nilai: "Rp1,634 miliar", label: "PNBP terealisasi" },
+      { nilai: "Rp175,3 juta", label: "Piutang PNBP" },
+      { nilai: "478", label: "Permohonan selesai" },
+      { nilai: "83,26%", label: "Permohonan selesai tepat waktu" },
+    ],
+    gambar: [
+      {
+        src: "/img/looker-pnbp-ringkasan.webp",
+        alt: "Ringkasan Looker Studio dengan empat KPI, tren bulanan, serta grafik permohonan menurut layanan, tahap, dan provinsi",
+        keterangan: "Ringkasan volume permohonan, realisasi PNBP, piutang, dan kepatuhan SLA.",
+        lebar: 1600,
+        tinggi: 1201,
+      },
+      {
+        src: "/img/looker-pnbp-pnbp.webp",
+        alt: "Halaman PNBP dengan grafik tagihan dan realisasi bulanan serta piutang menurut provinsi",
+        keterangan: "Pendapatan PNBP menurut layanan dan piutang menurut provinsi.",
+        lebar: 1600,
+        tinggi: 1201,
+      },
+      {
+        src: "/img/looker-pnbp-sla.webp",
+        alt: "Halaman Layanan dan SLA dengan grafik permohonan aktif, tingkat kepatuhan, dan tabel rincian",
+        keterangan: "Permohonan aktif, ketepatan waktu per layanan, dan rincian permohonan.",
+        lebar: 1600,
+        tinggi: 1201,
+      },
+    ],
+    demo: [],
+    tautanDashboard: "https://datastudio.google.com/reporting/85cc8e0b-917d-4049-9d02-51db4177b13e/page/F5KEG",
+    catatan:
+      "Identitas, transaksi, nominal, dan target waktu pelayanan dalam studi kasus ini disimulasikan untuk keperluan portofolio.",
   },
   {
     slug: "sistem-klinik",

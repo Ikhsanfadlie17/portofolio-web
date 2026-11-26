@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, CalendarDays, Info, UserRound } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarDays, ExternalLink, Info, UserRound } from "lucide-react";
 import { proyek } from "@/data/profil";
 import { HitungTeks, KartuTilt, Muncul } from "@/components/Animasi";
 import BingkaiDemo from "@/components/BingkaiDemo";
@@ -47,6 +47,16 @@ export default async function HalamanProyek({ params }: PageProps<"/proyek/[slug
             <span key={s} className="rounded-lg bg-white/[0.04] px-2.5 py-1 font-mono text-xs text-ink ring-1 ring-white/10">{s}</span>
           ))}
         </div>
+        {p.tautanDashboard && (
+          <a
+            href={p.tautanDashboard}
+            target="_blank"
+            rel="noopener"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-cyan px-4 py-2.5 text-sm font-semibold text-bg transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
+          >
+            Buka dashboard di Looker Studio <ExternalLink size={16} aria-hidden="true" />
+          </a>
+        )}
       </Muncul>
 
       {p.gambar[0] && (
