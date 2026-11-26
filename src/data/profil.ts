@@ -49,7 +49,7 @@ export type Proyek = {
   metrik: Metrik[];
   gambar: Gambar[];
   demo: Demo[];
-  tautanDashboard?: string;
+  sematanDashboard?: string;
   catatan?: string;
 };
 
@@ -326,7 +326,7 @@ export const proyek: Proyek[] = [
       },
     ],
     demo: [],
-    tautanDashboard: "https://datastudio.google.com/reporting/85cc8e0b-917d-4049-9d02-51db4177b13e/page/F5KEG",
+    sematanDashboard: "https://datastudio.google.com/embed/reporting/85cc8e0b-917d-4049-9d02-51db4177b13e/page/F5KEG",
     catatan:
       "Identitas, transaksi, nominal, dan target waktu pelayanan dalam studi kasus ini disimulasikan untuk keperluan portofolio.",
   },

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, CalendarDays, ExternalLink, Info, UserRound } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarDays, Info, UserRound } from "lucide-react";
 import { proyek } from "@/data/profil";
 import { HitungTeks, KartuTilt, Muncul } from "@/components/Animasi";
 import BingkaiDemo from "@/components/BingkaiDemo";
@@ -47,19 +47,33 @@ export default async function HalamanProyek({ params }: PageProps<"/proyek/[slug
             <span key={s} className="rounded-lg bg-white/[0.04] px-2.5 py-1 font-mono text-xs text-ink ring-1 ring-white/10">{s}</span>
           ))}
         </div>
-        {p.tautanDashboard && (
-          <a
-            href={p.tautanDashboard}
-            target="_blank"
-            rel="noopener"
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-cyan px-4 py-2.5 text-sm font-semibold text-bg transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
-          >
-            Buka dashboard di Looker Studio <ExternalLink size={16} aria-hidden="true" />
-          </a>
-        )}
       </Muncul>
 
-      {p.gambar[0] && (
+      {p.sematanDashboard && (
+        <section className="mt-10" aria-labelledby="dashboard-interaktif">
+          <h2 id="dashboard-interaktif" className="font-display text-2xl font-bold">Dashboard interaktif</h2>
+          <p className="mt-2 text-sm text-ink-soft min-[840px]:hidden">
+            Geser ke samping untuk melihat seluruh dashboard di layar kecil.
+          </p>
+          <div
+            className="mt-4 overflow-x-auto rounded-2xl border border-line bg-[#EEF2FA] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
+            role="region"
+            aria-labelledby="dashboard-interaktif"
+            tabIndex={0}
+          >
+            <iframe
+              src={p.sematanDashboard}
+              title={p.judul}
+              className="block aspect-[4/3] w-full min-w-[800px] border-0"
+              loading="lazy"
+              allowFullScreen
+              sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin"
+            />
+          </div>
+        </section>
+      )}
+
+      {!p.sematanDashboard && p.gambar[0] && (
         <Muncul delay={0.1} className="mt-12">
           <figure className="glass overflow-hidden rounded-2xl p-2">
             <Image src={p.gambar[0].src} alt={p.gambar[0].alt} width={p.gambar[0].lebar} height={p.gambar[0].tinggi} priority className="w-full rounded-xl" />
@@ -67,7 +81,7 @@ export default async function HalamanProyek({ params }: PageProps<"/proyek/[slug
           </figure>
         </Muncul>
       )}
-      {!p.gambar[0] && p.demo.length === 0 && (
+      {!p.sematanDashboard && !p.gambar[0] && p.demo.length === 0 && (
         <Muncul delay={0.1} className="mt-12">
           <div className="glass aspect-[16/8] rounded-2xl p-2">
             <IlustrasiDashboard warna={p.warna} varian="klinik" />
