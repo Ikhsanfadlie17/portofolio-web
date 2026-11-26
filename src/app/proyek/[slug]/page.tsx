@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, CalendarDays, Info, UserRound } from "lucide-rea
 import { proyek } from "@/data/profil";
 import { HitungTeks, KartuTilt, Muncul } from "@/components/Animasi";
 import BingkaiDemo from "@/components/BingkaiDemo";
+import DemoEcommerce from "@/components/DemoEcommerce";
 import { IlustrasiDashboard } from "@/components/Ilustrasi";
 
 export function generateStaticParams() {
@@ -26,6 +27,7 @@ export default async function HalamanProyek({ params }: PageProps<"/proyek/[slug
   if (i === -1) notFound();
   const p = proyek[i];
   const berikut = proyek[(i + 1) % proyek.length];
+  const ecommerce = p.slug === "ecommerce-indonesia";
 
   return (
     <main className="mx-auto max-w-5xl px-5 pt-32 pb-20">
@@ -73,7 +75,9 @@ export default async function HalamanProyek({ params }: PageProps<"/proyek/[slug
         </section>
       )}
 
-      {!p.sematanDashboard && p.gambar[0] && (
+      {ecommerce && <DemoEcommerce gambar={p.gambar} />}
+
+      {!ecommerce && !p.sematanDashboard && p.gambar[0] && (
         <Muncul delay={0.1} className="mt-12">
           <figure className="glass overflow-hidden rounded-2xl p-2">
             <Image src={p.gambar[0].src} alt={p.gambar[0].alt} width={p.gambar[0].lebar} height={p.gambar[0].tinggi} priority className="w-full rounded-xl" />
@@ -159,7 +163,7 @@ export default async function HalamanProyek({ params }: PageProps<"/proyek/[slug
       )}
 
       {/* Galeri */}
-      {p.gambar.length > 1 && (
+      {!ecommerce && p.gambar.length > 1 && (
         <section className="mt-16">
           <h2 className="font-display text-2xl font-bold">Tampilan sistem</h2>
           <div className="mt-6 grid gap-6 md:grid-cols-2">
@@ -172,6 +176,25 @@ export default async function HalamanProyek({ params }: PageProps<"/proyek/[slug
               </Muncul>
             ))}
           </div>
+        </section>
+      )}
+
+      {ecommerce && (
+        <section className="mt-16" aria-labelledby="sumber-ecommerce">
+          <h2 id="sumber-ecommerce" className="font-display text-2xl font-bold">Sumber data</h2>
+          <ul className="mt-4 space-y-3 text-sm leading-relaxed text-ink-soft">
+            <li>
+              BakiTacos, <cite>Indonesia E-Commerce Sales &amp; Shipping 2023–2025</cite> (CC0 1.0).
+              Kolom pesanan diolah menjadi kelompok kategori, pembayaran, ongkir, dan status.
+              {" "}<a href="https://github.com/BakiTacos/Indonesia-Ecommerce-Sales-Shipping-Data-2023-2025" className="text-cyan underline underline-offset-4">Dataset pesanan</a>
+            </li>
+            <li>
+              Siska F. Mauludiah (2025), <cite>Repeat Buyer E-commerce Dataset</cite>, versi 1.
+              ID pelanggan dikodekan ulang, kategori diterjemahkan, dan aktivitas dikelompokkan menjadi cohort.
+              {" "}<a href="https://data.mendeley.com/datasets/hwvz4kv232/1" className="text-cyan underline underline-offset-4">Dataset pembelian ulang</a>
+              {" · "}<a href="https://creativecommons.org/licenses/by/4.0/" className="text-cyan underline underline-offset-4">CC BY 4.0</a>
+            </li>
+          </ul>
         </section>
       )}
 

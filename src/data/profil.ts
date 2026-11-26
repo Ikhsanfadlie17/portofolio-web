@@ -331,6 +331,72 @@ export const proyek: Proyek[] = [
       "Identitas, transaksi, nominal, dan target waktu pelayanan dalam studi kasus ini disimulasikan untuk keperluan portofolio.",
   },
   {
+    slug: "ecommerce-indonesia",
+    judul: "E-Commerce Indonesia",
+    kategori: "Data Analytics · Power BI · Studi Kasus",
+    ringkas:
+      "Analisis data e-commerce Indonesia untuk menjelaskan perubahan nilai pembayaran, menelusuri pembatalan, dan mengukur pembelian ulang.",
+    periode: "Pesanan Des 2023–Nov 2025 · Studi pelanggan Jun–Jul 2022",
+    peran: "Data Analyst & Power BI Developer",
+    warna: "cyan",
+    stack: ["Power BI", "Power Query", "DAX", "Analisis Cohort"],
+    sorotan: ["20.848 pesanan", "Simulasi pembatalan", "Retensi 7, 14, dan 30 hari"],
+    konteks:
+      "Laporan ini menggabungkan analisis penjualan dan operasional dari data pesanan anonim dengan studi terpisah tentang pembelian ulang. Kedua sumber memiliki periode dan populasi yang berbeda.",
+    masalah: [
+      "Kenaikan total pembayaran belum menjelaskan peran perubahan volume dan rata-rata pembayaran pesanan selesai.",
+      "Tim operasional perlu memilih alasan pembatalan yang layak ditangani terlebih dahulu.",
+      "Pelanggan yang baru masuk memerlukan waktu pengamatan yang cukup sebelum masuk penyebut retensi.",
+    ],
+    pendekatan: [
+      {
+        judul: "Menyiapkan model data",
+        isi: "Membersihkan data dengan Power Query dan memakai dua model analisis yang independen dalam satu laporan. Untuk 1.980 pesanan dengan timestamp kosong, analisis memakai bulan dari sumber.",
+      },
+      {
+        judul: "Mengurai perubahan pembayaran",
+        isi: "Waterfall membandingkan Januari–Oktober pada kedua tahun. Kenaikan volume menyumbang Rp62,56 juta, sementara penurunan rata-rata pembayaran mengurangi Rp55,16 juta.",
+      },
+      {
+        judul: "Menentukan prioritas perbaikan checkout",
+        isi: "Revisi pesanan atau alamat tercatat pada 1.056 pembatalan. Periksa kembali ringkasan pesanan dan alamat sebelum pembayaran, lalu ukur perubahan pembatalan akibat revisi setelah perbaikan diuji.",
+      },
+      {
+        judul: "Mengukur pembelian ulang",
+        isi: "Menghitung pelanggan yang kembali dalam 7, 14, atau 30 hari dengan penyebut yang sesuai. Heatmap cohort mingguan membiarkan interval yang belum selesai diamati tetap kosong.",
+      },
+    ],
+    metrik: [
+      { nilai: "Rp1,046 miliar", label: "Total pembayaran dari 17.768 pesanan selesai" },
+      { nilai: "13,57%", label: "Tingkat pembatalan dari 20.848 pesanan" },
+      { nilai: "91,67%", label: "Retensi 30 hari, 99 dari 108 pelanggan yang memenuhi syarat" },
+    ],
+    gambar: [
+      {
+        src: "/img/power-bi-ecommerce-penjualan.webp",
+        alt: "Halaman Penjualan Power BI dengan KPI pesanan, tren bulanan, peringkat provinsi, dan waterfall pembayaran",
+        keterangan: "Tren pembayaran, peringkat provinsi, dan waterfall volume serta rata-rata pembayaran pesanan.",
+        lebar: 1435,
+        tinggi: 896,
+      },
+      {
+        src: "/img/power-bi-ecommerce-pengiriman-retur.webp",
+        alt: "Halaman Pengiriman dan Retur Power BI dengan alasan pembatalan, rincian ongkir, dan simulasi checkout",
+        keterangan: "Tingkat pembatalan, alasan batal, ongkir, retur, dan simulasi perbaikan checkout.",
+        lebar: 1435,
+        tinggi: 896,
+      },
+      {
+        src: "/img/power-bi-ecommerce-pembelian-ulang.webp",
+        alt: "Halaman Pembelian Ulang Power BI dengan heatmap cohort, grafik mingguan, dan kartu retensi 30 hari",
+        keterangan: "Heatmap mingguan, pembelian pertama dan ulang, serta jumlah pelanggan yang memenuhi observasi retensi.",
+        lebar: 1435,
+        tinggi: 896,
+      },
+    ],
+    demo: [],
+  },
+  {
     slug: "sistem-klinik",
     judul: "Sistem Manajemen Klinik Berbasis Web",
     kategori: "Backend · Next.js · Dashboard Analitik",
