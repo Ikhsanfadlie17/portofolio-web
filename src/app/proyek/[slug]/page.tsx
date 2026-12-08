@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, CalendarDays, Info, UserRound } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, Info, UserRound } from "lucide-react";
 import { proyek } from "@/data/profil";
 import { HitungTeks, KartuTilt, Muncul } from "@/components/Animasi";
 import BingkaiDemo from "@/components/BingkaiDemo";
@@ -51,6 +51,35 @@ export default async function HalamanProyek({ params }: PageProps<"/proyek/[slug
         </div>
       </Muncul>
 
+      {p.video && (
+        <section className="mt-10" aria-labelledby="demo-video">
+          <h2 id="demo-video" className="font-display text-2xl font-bold">Video demo</h2>
+          <figure className="glass mt-4 rounded-2xl p-2">
+            <video
+              className="aspect-video w-full rounded-xl bg-black"
+              controls
+              playsInline
+              preload="none"
+              poster={p.gambar[0]?.src}
+              aria-label={`Video demo ${p.judul}`}
+              aria-describedby="keterangan-video"
+            >
+              <source src={p.video.src} type="video/mp4" />
+              <a href={p.video.src}>Buka berkas video</a>
+            </video>
+            <figcaption id="keterangan-video" className="px-3 py-2.5 text-sm leading-relaxed text-ink-soft">
+              {p.gambar[0]?.keterangan}{" "}
+              <a href={p.video.sumber} className="text-cyan underline underline-offset-4">{p.video.kredit}</a>
+            </figcaption>
+          </figure>
+          {p.repositori && (
+            <a href={p.repositori} className="mt-4 inline-flex items-center gap-1.5 rounded-lg px-2 py-2 text-sm font-medium text-cyan underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan">
+              Lihat kode di GitHub <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          )}
+        </section>
+      )}
+
       {p.sematanDashboard && (
         <section className="mt-10" aria-labelledby="dashboard-interaktif">
           <h2 id="dashboard-interaktif" className="font-display text-2xl font-bold">Dashboard interaktif</h2>
@@ -77,7 +106,7 @@ export default async function HalamanProyek({ params }: PageProps<"/proyek/[slug
 
       {ecommerce && <DemoEcommerce gambar={p.gambar} />}
 
-      {!ecommerce && !p.sematanDashboard && p.gambar[0] && (
+      {!ecommerce && !p.sematanDashboard && !p.video && p.gambar[0] && (
         <Muncul delay={0.1} className="mt-12">
           <figure className="glass overflow-hidden rounded-2xl p-2">
             <Image src={p.gambar[0].src} alt={p.gambar[0].alt} width={p.gambar[0].lebar} height={p.gambar[0].tinggi} priority className="w-full rounded-xl" />
@@ -85,7 +114,7 @@ export default async function HalamanProyek({ params }: PageProps<"/proyek/[slug
           </figure>
         </Muncul>
       )}
-      {!p.sematanDashboard && !p.gambar[0] && p.demo.length === 0 && (
+      {!p.sematanDashboard && !p.video && !p.gambar[0] && p.demo.length === 0 && (
         <Muncul delay={0.1} className="mt-12">
           <div className="glass aspect-[16/8] rounded-2xl p-2">
             <IlustrasiDashboard warna={p.warna} varian="klinik" />

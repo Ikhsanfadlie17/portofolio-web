@@ -50,6 +50,8 @@ export type Proyek = {
   gambar: Gambar[];
   demo: Demo[];
   sematanDashboard?: string;
+  repositori?: string;
+  video?: { src: string; sumber: string; kredit: string };
   catatan?: string;
 };
 
@@ -128,6 +130,61 @@ export const proyek: Proyek[] = [
     demo: [],
     catatan:
       "Pengembangan lanjutan: semantic search berbasis vektor untuk pertanyaan konseptual, personalisasi profil pengguna, dan optimasi waktu respons.",
+  },
+  {
+    slug: "futsal-video-analyzer",
+    judul: "Futsal Video Analyzer",
+    kategori: "Computer Vision · Deteksi Objek · Tracking",
+    ringkas:
+      "Mendeteksi bola, pemain, dan wasit dari rekaman futsal dengan YOLO26n. Fine-tuning meningkatkan deteksi bola dari 1 menjadi 44 pada 99 bola berlabel, lalu ByteTrack memberi ID pelacakan pada pemain.",
+    periode: "Desember 2026",
+    peran: "Pengembang proyek portofolio",
+    warna: "cyan",
+    stack: ["Python", "Ultralytics YOLO26n", "ByteTrack", "Google Colab", "OpenCV"],
+    sorotan: ["1 → 44 dari 99 bola uji", "AP50 pemain 92,7%"],
+    konteks:
+      "Proyek ini menguji apakah model pralatih bisa ditingkatkan untuk deteksi objek dalam rekaman futsal. Video beranotasi digunakan untuk melihat apa yang terjadi saat kamera menangkap seluruh lapangan.",
+    masalah: [
+      "Bola terlihat kecil dan kadang tertutup pemain.",
+      "Pemain yang saling menutupi dapat kehilangan ID pelacakan.",
+    ],
+    pendekatan: [
+      {
+        judul: "Baseline dan fine-tuning",
+        isi: "Menjalankan YOLO26n pralatih sebagai pembanding. Model kemudian dilatih selama 10 epoch dengan 475 gambar latih dan 197 gambar validasi dari dataset futsal v7.",
+      },
+      {
+        judul: "Evaluasi pada data uji",
+        isi: "Membandingkan deteksi bola kedua model pada 120 gambar uji. Keduanya memakai resolusi 640, ambang confidence 0,25, dan pencocokan kotak pada IoU minimal 0,50.",
+      },
+      {
+        judul: "Demo pelacakan pemain",
+        isi: "Menggunakan ByteTrack untuk memberi ID pada deteksi pemain dan meninjau hasilnya dalam klip pertandingan berdurasi 11 detik.",
+      },
+    ],
+    metrik: [
+      { nilai: "44/99", label: "Bola terdeteksi setelah fine-tuning, naik dari 1/99 pada baseline" },
+      { nilai: "92,7%", label: "AP50 pemain pada 120 gambar uji" },
+      { nilai: "70,7%", label: "mAP50 keseluruhan model fine-tuned pada data uji" },
+    ],
+    gambar: [
+      {
+        src: "/demo/futsal-video-analyzer.webp",
+        alt: "Lapangan futsal dengan kotak deteksi dan nomor ID ByteTrack pada pemain",
+        keterangan: "Klip 11 detik tanpa suara. Kotak biru menunjukkan pemain yang diberi ID pelacakan.",
+        lebar: 960,
+        tinggi: 540,
+      },
+    ],
+    demo: [],
+    repositori: "https://github.com/Ikhsanfadlie17/futsal-video-analyzer",
+    video: {
+      src: "/demo/futsal-video-analyzer.mp4",
+      sumber: "https://www.pexels.com/video/exciting-indoor-futsal-match-with-enthusiastic-crowd-41007027/",
+      kredit: "强 王 di Pexels. Cuplikan dipotong dan diberi anotasi.",
+    },
+    catatan:
+      "Pada video pertandingan, bola masih sering terlewat dan ID pemain bisa terputus. Sebagian data latih dan uji berasal dari rekaman yang sama, sehingga hasil uji gambar belum mewakili semua pertandingan.",
   },
   {
     slug: "dashboard-sertifikasi-halal",
