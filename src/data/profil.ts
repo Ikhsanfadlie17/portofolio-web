@@ -542,22 +542,22 @@ export const keahlian = [
   {
     kelompok: "AI & Data Science",
     ikon: "brain",
-    item: ["Machine Learning", "Deep Learning", "GraphRAG", "RAG Evaluation", "LLM Prompt Engineering", "Knowledge Graph"],
+    item: ["Machine Learning", "Deep Learning", "Computer Vision", "YOLO", "GraphRAG", "RAG Evaluation", "LLM Prompt Engineering", "Knowledge Graph"],
   },
   {
     kelompok: "Data Analytics",
     ikon: "chart",
-    item: ["Data Analysis", "Data Cleaning", "Data Visualization", "Microsoft Excel", "Google Sheets", "Dashboard & KPI"],
+    item: ["Data Analysis", "Data Cleaning", "Data Visualization", "Power BI", "Microsoft Excel", "Google Sheets", "Dashboard & KPI"],
   },
   {
     kelompok: "Pemrograman",
     ikon: "code",
-    item: ["Python", "SQL", "Cypher", "JavaScript", "TypeScript", "Google Apps Script"],
+    item: ["Python", "SQL", "Cypher", "JavaScript", "TypeScript", "PHP", "Google Apps Script"],
   },
   {
     kelompok: "Framework & Tools",
     ikon: "layers",
-    item: ["Next.js", "Flask", "LangChain", "Neo4j", "Streamlit", "REST API", "Git", "Arduino (IoT)"],
+    item: ["Next.js", "Laravel", "Flask", "LangChain", "Neo4j", "Streamlit", "REST API", "Git", "Arduino (IoT)"],
   },
 ];
 
