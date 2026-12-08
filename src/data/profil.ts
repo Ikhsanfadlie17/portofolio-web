@@ -604,7 +604,7 @@ export const sertifikasi = [
     penerbit: "LPK BSPJI Pekanbaru",
     tanggal: "Okt 2026",
     id: "019/BSPJI-Pekanbaru/LPKP/X/2026",
-    link: null as string | null,
+    link: "https://drive.google.com/file/d/1P3Zuq6K7P3OAX97ZGLbkww2wc_SGz93g/view?usp=sharing",
   },
   {
     judul: "Data Analyst",
