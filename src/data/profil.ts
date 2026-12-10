@@ -582,7 +582,7 @@ export const pendidikan = [
     periode: "Sep 2022 – Apr 2026",
     detail: [
       "Lulus dengan predikat Cumlaude",
-      "Fokus studi: Kecerdasan Buatan & Data Science (Machine Learning dan Deep Learning)",
+      "Fokus studi: Kecerdasan Buatan, Data Science, Machine Learning dan Deep Learning",
       "Skripsi: Sistem Rekomendasi Latihan Fitness Berbasis Semantic Science-Based Training Menggunakan GraphRAG",
     ],
     ipk: "3,71 / 4,00",
