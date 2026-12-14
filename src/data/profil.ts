@@ -557,7 +557,7 @@ export const keahlian = [
   {
     kelompok: "Framework & Tools",
     ikon: "layers",
-    item: ["Next.js", "Laravel", "Flask", "LangChain", "Neo4j", "Streamlit", "REST API", "Git", "Arduino (IoT)"],
+    item: ["Next.js", "Laravel", "Flask", "LangChain", "Neo4j", "Streamlit", "REST API", "Git", "Docker", "Arduino (IoT)"],
   },
 ];
 
